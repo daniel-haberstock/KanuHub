@@ -12,6 +12,16 @@ Der Login der App läuft ebenfalls über das Fahrtenbuch (`/api/statistics/login
 
 Dieses Repository enthält **keine Zugangsdaten und keine echten Vereinsdaten**. Alle Geheimnisse kommen aus Umgebungsvariablen (`.env`).
 
+Dieses Repo ist die **Gesamt-Distribution mit Docker-Demo**. Die beiden Anwendungen gibt es zusätzlich als eigene Repos:
+
+| Repo | Inhalt |
+|------|--------|
+| [KanuHub-App](https://github.com/daniel-haberstock/KanuHub-App) | Vereins-App (entspricht `app/`) |
+| [KanuHub-Fahrtenbuch](https://github.com/daniel-haberstock/KanuHub-Fahrtenbuch) | Fahrtenbuch (entspricht `fahrtenbuch/`) |
+| [KanuHub-Fahrtenbuch-Redaxo-Plugins](https://github.com/daniel-haberstock/KanuHub-Fahrtenbuch-Redaxo-Plugins) | REDAXO/YCom-Anbindung |
+| [KanuHub-Kiosk](https://github.com/daniel-haberstock/KanuHub-Kiosk) | Bootshaus-Display (Raspberry Pi) |
+| [KanuHub-Tracker](https://github.com/daniel-haberstock/KanuHub-Tracker) | GPS-Tracker-Firmware (ESP32-S3) |
+
 ---
 
 ## Screenshots
@@ -152,5 +162,10 @@ seed/seed.php         Generator für die Demo-Daten
 
 ## Datenschutz & Zugangsdaten
 
-Das Repository enthält keine Zugangsdaten, Server-Pfade, Domains, Datenbank-Dumps, Backups, Logs, Uploads oder echte Personendaten.
-Alle Geheimnisse gehören ausschließlich in `.env` (nicht versioniert). Demo-Daten sind frei erfunden (`seed/seed.php`).
+Das Repository enthält keine Zugangsdaten, Server-Pfade, Domains, Backups, Logs, Uploads oder echte Personendaten.
+Die Dumps unter `docker/db/dumps/` enthalten nur die frei erfundenen Demo-Daten aus `seed/seed.php`.
+Alle Geheimnisse gehören ausschließlich in `.env` (nicht versioniert).
+
+## Lizenz
+
+[AGPL-3.0](LICENSE)
