@@ -1,0 +1,13 @@
+{
+  "name": "Kanuhub Fahrtenbuch",
+  "short_name": "Fahrtenbuch",
+  "description": "Digitales Fahrtenbuch am Bootshaus",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0b1f33",
+  "theme_color": "#0b1f33",
+  "icons": [
+    { "src": "assets/images/boot_kajak.png", "sizes": "any", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,195 @@
+Kanuhub Tracker – Basic-Variante · Schaltplan (ASCII)
+====================================================
+
+Board: XIAO ESP32-S3 Plus (U1)
+Firmware: fahrtenbuch_bootshaus/firmware (Pins siehe firmware/src/config.h)
+
+Diese Datei ist die verbindliche Referenz fuer das Pinning. Die .kicad_sch-Datei
+muss diesem Schema entsprechen (KiCad-Export als schematic.pdf daneben ablegen).
+
+
+1. BLOCKDIAGRAMM
+----------------
+
+   +--------------- USB-C -----------+
+   |                                 |
+   |   +-----------------------+     |   +----------------+
+   |   |                       |     |   | GPS ATGM336H   |
+   +---+  XIAO ESP32-S3 Plus   +---->|   |   (UART 9600)  |
+       |                       |     |   +---+---+--------+
+       | GPIO1  BAT-ADC        |     |       |   |
+       | GPIO2  VBUS-Sense     |     |       |   |
+       | GPIO4  Button / EXT0  |     |       TX  RX
+       | GPIO7  LED-R (PWM)    |     |       |   |
+       | GPIO8  LED-G (PWM)    |     |       |   |
+       | GPIO9  LED-B (PWM)    |     |       |   |
+       | GPIO43 GPS-RX <-------+-----+-------+   |
+       | GPIO44 GPS-TX +-------+-----+-----------+
+       +--+--+--+--+--+--------+
+          |  |  |  |  |
+          |  |  |  |  +--- Akku-Spannungsteiler 2x100k -> BAT+
+          |  |  |  +------ VBUS-Teiler          2x100k -> USB-5V
+          |  |  +--------- Taster (gegen GND)
+          |  +------------ RGB-LED rot  -> 220 ohm -> 3V3
+          +--------------- RGB-LED gruen/blau -> 150 ohm -> 3V3
+
+   Stromversorgung:
+   USB-C (XIAO) -> onboard CP2102 + Lader -> LiPo 3.7V (J1)
+                                           -> 3V3-Regler -> MCU + GPS + LED-Anode
+
+
+2. NETLISTE (fuer KiCad-ERC-Review)
+-----------------------------------
+
+Netz           | verbundene Pins
+---------------|----------------------------------------------------
++3V3           | U1.3V3, D1.Anode, R_LED(*)-Top (Anm.: LED-Anode direkt an +3V3)
++BAT           | U1.BAT+, R4.1, J1.+ (Akku-plus)
++VBUS_5V       | U1.5V-Pad, R6.1
+GND            | U1.GND, BT1.-, J1.-, C1.2, C2.2, C3.2, C4.2,
+               | R5.2, R7.2, SW1.2, D1 (keine GND-Pins), U2.GND
+BAT_ADC        | U1.GPIO1, R4.2, R5.1, C1.1
+VBUS_SENSE     | U1.GPIO2, R6.2, R7.1
+BTN            | U1.GPIO4, SW1.1, C4.1 (optional ESD)
+LED_R          | U1.GPIO7, R1.1          ;  R1.2 -> D1.R-Kathode
+LED_G          | U1.GPIO8, R2.1          ;  R2.2 -> D1.G-Kathode
+LED_B          | U1.GPIO9, R3.1          ;  R3.2 -> D1.B-Kathode
+GPS_RX         | U1.GPIO43, U2.TXD
+GPS_TX         | U1.GPIO44, U2.RXD
+GPS_VCC        | +3V3, U2.VCC, C2.1, C3.1
+GPS_ANT        | U2.ANT-Pin, J2 (U.FL / SMA)
+
+(*) Anode der RGB-LED = Pin 2 der 4-Pin-LED, direkt an +3V3.
+    Die Kathoden (R/G/B) gehen ueber je einen Vorwiderstand
+    an die GPIO-Pins und werden active-LOW per PWM geschaltet.
+
+
+3. DETAIL-SCHALTUNGEN
+---------------------
+
+3.1 Akku-Spannungsmessung (uebernommen aus Step 01)
+
+   BAT+ ----[R4 100k]----+---- GPIO1 (ADC, BAT_ADC)
+                         |
+                         +----[C1 100nF]---- GND
+                         |
+                        [R5 100k]
+                         |
+                        GND
+
+   V_adc = V_bat / 2
+   Ruhestrom: 4.2V / 200k = 21 µA (vernachlaessigbar)
+   Software-Kalibrierung: siehe firmware/src/power.cpp + Step 01 Dokumentation
+
+
+3.2 VBUS-Sense (USB-Lade-Erkennung)
+
+   USB-5V ---[R6 100k]---+---- GPIO2 (VBUS_SENSE)
+                         |
+                        [R7 100k]
+                         |
+                        GND
+
+   Schwellwert in Firmware: >= 1.5 V -> charging=true
+
+
+3.3 GPS-Modul ATGM336H
+
+               +3V3 ----+----+---- VCC (ATGM336H)
+                        |    |
+                      [C2]  [C3]       C2 = 10 µF, C3 = 100 nF
+                       10µ  100n        beide moeglichst nah am Modul
+                        |    |
+                       GND  GND
+
+   XIAO GPIO44 (TX) ----------- RXD (ATGM336H)
+   XIAO GPIO43 (RX) ----------- TXD (ATGM336H)
+                                GND ------- GND
+                                ANT ------- U.FL / SMA -> aktive Patch-Antenne
+
+   UART: 9600 Baud, 8N1 (Default ATGM336H)
+   PPS-Pin bleibt unbeschaltet.
+
+
+3.4 Button
+
+   +3V3 ---[interner Pull-up im ESP32]--- GPIO4 --+------+
+                                                  |      |
+                                                 SW1    C4 (100nF, optional ESD)
+                                                  |      |
+                                                 GND    GND
+
+   Entprellung in Software (20 ms).
+   GPIO4 ist EXT0-Wake-faehig -> aufweckbar aus DeepSleep.
+
+
+3.5 RGB-LED (Common Anode)
+
+                                +3V3
+                                 |
+                                 |
+                         +-------+-------+
+                         |   Anode (Pin 2)
+                         |
+                     +---+---+    4-Pin RGB-LED (D1)
+                     | R G B |
+                     +---+---+
+                       | | |
+            K_R -------+ | +------- K_B
+                         |
+                        K_G
+
+   K_R ---[R1 220 ohm]--- GPIO7  (PWM LEDC Ch0)
+   K_G ---[R2 150 ohm]--- GPIO8  (PWM LEDC Ch1)
+   K_B ---[R3 150 ohm]--- GPIO9  (PWM LEDC Ch2)
+
+   Ansteuerung: ACTIVE LOW (LOW = leuchtet)
+   Gesamtstrom bei Weiss-Mischung: ~ 3 * 8 mA = 24 mA (unter ESP32-Sink-Grenze).
+
+
+4. PIN-TABELLE (XIAO ESP32-S3 Plus)
+-----------------------------------
+
+| GPIO | XIAO-Label | Funktion          | Typ     | Richtung        |
+|------|------------|-------------------|---------|-----------------|
+|  1   | D0         | BAT_ADC           | Analog  | In              |
+|  2   | D2 *       | VBUS_SENSE        | Analog  | In              |
+|  4   | D3         | Button + EXT0     | Digital | In (Pull-up)    |
+|  7   | D8         | LED-R             | PWM     | Out active-LOW  |
+|  8   | D9         | LED-G             | PWM     | Out active-LOW  |
+|  9   | D10        | LED-B             | PWM     | Out active-LOW  |
+| 43   | D6         | GPS RX            | UART1   | In              |
+| 44   | D7         | GPS TX            | UART1   | Out             |
+
+* GPIO2 traegt beim XIAO ESP32-S3 Plus das Label "D2" (nicht "D1" wie bei
+  anderen XIAO-Varianten). Referenz: firmware/src/config.h.
+
+Frei (reserviert fuer Teil C): GPIO3 (D_), GPIO5 (D4), GPIO6 (D5) und alle
+weiteren am Plus-Board zusaetzlich herausgefuehrten Pins.
+
+
+5. ERC-PRUEFLISTE
+-----------------
+
+[ ] Alle GND-Netze sternfoermig am Akku-Minus zusammengefuehrt.
+[ ] GPS-VCC ueber eigenen 10 µF + 100 nF entkoppelt, kurz am Modul.
+[ ] Antennenleitung kurz und abseits digitaler Signale (UART, USB).
+[ ] ADC- und VBUS-Teiler beide 2x100k (Ruhestrom < 50 µA gesamt).
+[ ] Taster gegen GND, interner Pull-up verwendet (kein externer Pull-up noetig).
+[ ] RGB-LED ist Common Anode (nicht Cathode)! Falsch-Bestueckung zerstoert nichts,
+    aber LED leuchtet dauerhaft falsch.
+[ ] Vorwiderstaende R1/R2/R3 korrekt zugeordnet (220 ohm fuer Rot, 150 ohm fuer
+    Gruen/Blau wegen unterschiedlicher Vf).
+[ ] Vor PCB-Bestellung: KiCad ERC ohne Errors, Gerber-Review.
+
+
+6. MECHANIK
+-----------
+
+- Gehaeuse: 3D-Druck oder handelsuebliches Kunststoff-Gehaeuse.
+- LED-Position: am Rand, ggf. ueber 3 mm Lichtleiter aus PMMA sichtbar gemacht.
+- Button: seitlich oder an der Oberseite, erreichbar fuer kurze/lange Presses.
+- GPS-Antenne: oben, wenn moeglich im offenen Himmel (nicht im metallischen
+  Bootsteil).
+- Akku: in eigenem Fach, ueber JST-PH-2 steckbar (Wartungsfreundlichkeit).
+- USB-C: seitliche Oeffnung, wetterfeste Gummilippe (IP54-Ziel).

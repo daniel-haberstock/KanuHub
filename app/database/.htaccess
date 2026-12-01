@@ -1,0 +1,14 @@
+Options -Indexes
+Require all denied
+
+<Files "loader.php">
+    Require all granted
+</Files>
+
+<Files "diagnose.php">
+    Require all granted
+</Files>
+
+<Files "cleanup_no_membership.php">
+    Require all granted
+</Files>

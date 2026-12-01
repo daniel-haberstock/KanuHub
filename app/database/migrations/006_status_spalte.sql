@@ -1,0 +1,2 @@
+ALTER TABLE bekannte_nutzer
+    ADD COLUMN IF NOT EXISTS status VARCHAR(40) NULL AFTER rolle;

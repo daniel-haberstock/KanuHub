@@ -1,0 +1,22 @@
+Ref,Qty,Value,Package,Description,Supplier,SupplierPN,UnitPrice_EUR,Note
+U1,1,XIAO ESP32-S3 Plus,Module,MCU-Board mit USB-C und LiPo-Lader onboard,Seeed,XIAO-ESP32S3-PLUS,12.90,Plus-Variante wegen zusaetzlicher GPIOs
+U2,1,ATGM336H-5N-31,Module,GNSS-Modul (GPS/GLONASS/BeiDou/Galileo) 9600 Baud,AliExpress/Reichelt,ATGM336H,8.00,Aktive Patch-Antenne empfohlen
+U3,1,TP4056 Lademodul,Module,LiPo-Lader 1A mit DW01-Schutz (Dual-MOSFET),AliExpress,TP4056-Protect,1.20,Alternativ: MCP73831 als SMD-Variante
+BT1,1,LiPo 3.7V 1000mAh,JST-PH-2,Einzelzelle mit Schutzschaltung optional,diverse,-,7.00,Kapazitaet >=1000 mAh empfohlen
+SW1,1,Taster,PTS645SL,Tactile Switch 6x6x5 mm Through-Hole,Reichelt,TASTER 3301,0.10,Alternativ SMD-Variante PTS645SH
+D1,1,RGB-LED 5mm Common Anode,THT_5mm_4pin,Diffuse 4-Pin RGB-LED mit gemeinsamer Anode,Reichelt,LED 5-4 RGB,0.50,Common Anode PFLICHT (nicht Cathode)
+R1,1,220 Ohm 1%,0603,Vorwiderstand LED rot,Reichelt,SMD 0603 220,0.01,8 mA @ 3.3V-2.0V
+R2,1,150 Ohm 1%,0603,Vorwiderstand LED gruen,Reichelt,SMD 0603 150,0.01,8 mA @ 3.3V-2.1V
+R3,1,150 Ohm 1%,0603,Vorwiderstand LED blau,Reichelt,SMD 0603 150,0.01,8 mA @ 3.3V-2.1V
+R4,1,100 kOhm 1%,0603,Akku-Spannungsteiler oben (BAT+ zu ADC),Reichelt,SMD 0603 100K,0.01,2x100k gibt V/2 am ADC
+R5,1,100 kOhm 1%,0603,Akku-Spannungsteiler unten (ADC zu GND),Reichelt,SMD 0603 100K,0.01,-
+R6,1,100 kOhm 1%,0603,VBUS-Sense-Teiler oben,Reichelt,SMD 0603 100K,0.01,-
+R7,1,100 kOhm 1%,0603,VBUS-Sense-Teiler unten,Reichelt,SMD 0603 100K,0.01,-
+C1,1,100 nF,0603,Entkopplung ADC-Pin (BAT-Messung),Reichelt,KEMET C0603,0.02,-
+C2,1,10 uF,0805,Bulk-Kondensator an GPS-VCC,Reichelt,KEMET C0805,0.05,-
+C3,1,100 nF,0603,Entkopplung GPS-VCC,Reichelt,KEMET C0603,0.02,-
+C4,1,100 nF,0603,Entkopplung Taster gegen ESD (optional),Reichelt,KEMET C0603,0.02,nur bei exponiertem Gehaeuse
+J1,1,JST-PH-2 Buchse,JST-PH-2,Akku-Anschluss Through-Hole,Reichelt,JST PH-2 RAS,0.30,-
+J2,1,U.FL oder SMA,SMD/PCB,Antennenbuchse GPS,Reichelt,U.FL,1.50,Aktive Antenne benoetigt Bias-T im Modul
+-,1,Gehaeuse IP54,-,3D-Druck oder Kunststoff-Gehaeuse mit Fenster fuer LED,-,-,3.00,Optional
+-,1,Lichtleiter 3mm,-,Fuehrt LED-Licht zum Gehaeuserand,diverse,-,0.20,Optional

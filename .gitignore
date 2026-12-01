@@ -1,0 +1,37 @@
+# Geheimnisse
+.env
+**/.htpasswd
+!**/.htpasswd.example
+
+# Laufzeitdaten
+app/uploads/**
+!app/uploads/**/
+!app/uploads/**/.htaccess
+!app/uploads/**/index.php
+fahrtenbuch/uploads/**
+!fahrtenbuch/uploads/**/
+!fahrtenbuch/uploads/**/index.html
+!fahrtenbuch/uploads/**/.htaccess
+fahrtenbuch/logs/*
+!fahrtenbuch/logs/.htaccess
+fahrtenbuch/data/
+app/backups/
+sessions/
+*.log
+
+# Abhängigkeiten (composer install in app/lib)
+app/lib/vendor/
+app/lib/composer.phar
+
+# Seed-Ausgabe
+seed/zugangsdaten.txt
+
+# IDE / OS
+nbproject/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Alte Screenshots (lokal)
+docs/screenshots/_alt/

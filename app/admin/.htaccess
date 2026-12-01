@@ -1,0 +1,10 @@
+Options -Indexes
+
+# HTTPS-Redirect (zusätzlich zur Root-.htaccess — defensiv).
+# Berücksichtigt Strato/Load-Balancer (X-Forwarded-Proto), damit kein Loop entsteht.
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+# Lokale Entwicklung (Docker) ohne HTTPS
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

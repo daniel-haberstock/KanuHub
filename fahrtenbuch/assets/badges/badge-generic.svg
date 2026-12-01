@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="90" height="90">
+  <!-- Kanuhub: neutrales Badge für Errungenschaften ohne eigenes Motiv (Format wie die übrigen Badges) -->
+  <defs>
+    <linearGradient id="khg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#18a59a"/>
+      <stop offset="1" stop-color="#0d4d4a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="52" r="44" fill="url(#khg)"/>
+  <circle cx="50" cy="52" r="38" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>
+  <g stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none">
+    <line x1="33" y1="35" x2="67" y2="69"/>
+    <line x1="67" y1="35" x2="33" y2="69"/>
+  </g>
+  <g fill="#ffffff">
+    <ellipse cx="30" cy="32" rx="4.5" ry="8" transform="rotate(-45 30 32)"/>
+    <ellipse cx="70" cy="72" rx="4.5" ry="8" transform="rotate(-45 70 72)"/>
+    <ellipse cx="70" cy="32" rx="4.5" ry="8" transform="rotate(45 70 32)"/>
+    <ellipse cx="30" cy="72" rx="4.5" ry="8" transform="rotate(45 30 72)"/>
+  </g>
+  <circle cx="50" cy="52" r="5.5" fill="#ffffff"/>
+</svg>

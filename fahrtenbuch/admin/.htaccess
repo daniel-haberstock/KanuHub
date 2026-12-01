@@ -1,0 +1,5 @@
+AuthType Basic
+AuthName "Kanuhub Fahrtenbuch Administration"
+# Pfad an den Server anpassen (Docker: /var/www/fahrtenbuch/admin/.htpasswd)
+AuthUserFile /var/www/fahrtenbuch/admin/.htpasswd
+Require valid-user

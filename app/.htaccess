@@ -1,0 +1,71 @@
+# ── Authorization-Header an PHP weiterreichen ─────────────────────────────
+# Strato (PHP-FPM/FastCGI) entfernt den Authorization-Header standardmässig,
+# bevor er PHP erreicht. Ohne diese Regel ist $_SERVER['HTTP_AUTHORIZATION']
+# leer und Bearer-Token-Auth (z. B. Kiosk-Heartbeat) schlägt fehl.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} ^(.+)$
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%1]
+</IfModule>
+
+# ── HTTPS erzwingen ────────────────────────────────────────────────────────
+# Leitet alle HTTP-Anfragen permanent auf HTTPS um.
+# Berücksichtigt Strato/Load-Balancer (X-Forwarded-Proto), damit kein Redirect-Loop entsteht.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    # Lokale Entwicklung (Docker) ohne HTTPS
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ── Host-Routing: verwaltung.example.org → nur Admin ───────────
+# Auf dieser Subdomain wird die Mitglieder-PWA komplett ausgeblendet.
+# Der Root-Aufruf (oder beliebige App-URLs) landet direkt im /admin/.
+# Whitelist von erlaubten Pfaden: /admin/, /api/, /uploads/ (Mediathumbs),
+# favicon.png. Alles andere → 302 nach /admin/.
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_HOST} ^verwaltung\. [NC]
+    RewriteCond %{REQUEST_URI} !^/admin(/|$) [NC]
+    RewriteCond %{REQUEST_URI} !^/api/ [NC]
+    RewriteCond %{REQUEST_URI} !^/uploads/ [NC]
+    RewriteCond %{REQUEST_URI} !^/favicon\.png$ [NC]
+    RewriteRule ^.*$ /admin/ [R=302,L]
+</IfModule>
+
+# ── HSTS: Browser bleibt nach erstem Besuch auf HTTPS ─────────────────────
+# 1 Jahr, inkl. Subdomains. Erst aktivieren wenn HTTPS überall stabil läuft.
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # Zusätzliche Security-Header
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
+</IfModule>
+
+# ── Service Worker Scope ──────────────────────────────────────────────────
+# sw.js muss vom Root ausgeliefert werden, ohne Cache-Probleme
+<IfModule mod_headers.c>
+    <FilesMatch "sw\.js$">
+        Header set Service-Worker-Allowed "/"
+        Header set Cache-Control "no-cache, max-age=0"
+    </FilesMatch>
+</IfModule>
+
+# ── App-Code immer frisch ─────────────────────────────────────────────────
+# JS/CSS/Manifest bei jedem Laden per ETag revalidieren (unverändert → 304).
+# Ohne Header cachen Browser heuristisch tagelang → installierte PWAs liefen
+# nach einem Upload weiter mit altem Code (z.B. leere Bootsliste).
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|webmanifest|json)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# ── Versteckte Dateien sperren ────────────────────────────────────────────
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>

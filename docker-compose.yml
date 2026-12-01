@@ -1,0 +1,58 @@
+
+services:
+  db:
+    image: mariadb:10.11
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASS:-kanuhub-root}
+      DB_USER: ${DB_USER:-kanuhub}
+      DB_PASS: ${DB_PASS:-kanuhub-demo}
+      FB_DB_NAME: ${FB_DB_NAME:-kanuhub_fahrtenbuch}
+      APP_DB_NAME: ${APP_DB_NAME:-kanuhub_app}
+      TZ: Europe/Berlin
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/db/01-init.sh:/docker-entrypoint-initdb.d/01-init.sh:ro
+      - ./fahrtenbuch/database:/schemas/fahrtenbuch:ro
+      - ./app/database:/schemas/app:ro
+      - ./docker/db/dumps:/dumps:ro
+    ports:
+      - "${DB_PORT:-3310}:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  web:
+    build: ./docker/web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - path: .env.example   # Demo-Standardwerte
+        required: true
+      - path: .env           # eigene Werte (optional, überschreibt)
+        required: false
+    environment:
+      APP_DB_HOST: db
+      APP_DB_USER: ${DB_USER:-kanuhub}
+      APP_DB_PASS: ${DB_PASS:-kanuhub-demo}
+      FB_DB_HOST: db
+      FB_DB_USER: ${DB_USER:-kanuhub}
+      FB_DB_PASS: ${DB_PASS:-kanuhub-demo}
+      APP_DB_NAME: ${APP_DB_NAME:-kanuhub_app}
+      FB_DB_NAME: ${FB_DB_NAME:-kanuhub_fahrtenbuch}
+    volumes:
+      - ./app:/var/www/app
+      - ./fahrtenbuch:/var/www/fahrtenbuch
+      - ./seed:/var/www/seed
+    ports:
+      - "8090:8090"   # Vereins-App
+      - "8091:8091"   # Fahrtenbuch
+
+
+volumes:
+  db_data:

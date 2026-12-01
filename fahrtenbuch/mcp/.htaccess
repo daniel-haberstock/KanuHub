@@ -1,0 +1,32 @@
+# ── MCP-Endpunkt vom htpasswd-Schutz ausnehmen ───────────────
+# Claude authentifiziert sich per Bearer-Token (MCP_TOKEN in
+# config/config.php). index.php prüft Token und Admin-Freigabe selbst.
+
+# Apache 2.4+
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+
+# Apache 2.2 Fallback
+<IfModule !mod_authz_core.c>
+    Satisfy any
+    Order allow,deny
+    Allow from all
+</IfModule>
+
+DirectoryIndex index.php
+
+# ── Authorization-Header an PHP weiterleiten (Strato) ────────
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTP:Authorization} .+
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Strato: PHP-Version waehlen -> bei Bedarf wieder aktivieren
+# AddType application/x-httpd-php80 .php
+
+# Nicht indexieren
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+</IfModule>

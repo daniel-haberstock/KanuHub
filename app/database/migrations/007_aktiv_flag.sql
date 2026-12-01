@@ -1,0 +1,2 @@
+ALTER TABLE bekannte_nutzer
+    ADD COLUMN IF NOT EXISTS aktiv TINYINT(1) NOT NULL DEFAULT 1 AFTER status;

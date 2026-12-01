@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vorstand-Handbuch — Kanuhub-App</title>
+<style>
+:root {
+  --primary: #0d4d4a;
+  --accent:  #18a59a;
+  --soft:    #f3faf9;
+  --softer:  #fafdfd;
+  --border:  #d8e8e6;
+  --ink:     #1a2b29;
+  --muted:   #5d7370;
+  --warn-bg: #fff8e6;
+  --warn-bd: #f59f00;
+  --info-bg: #e8f4fb;
+  --info-bd: #2563eb;
+  --ok-bg:   #ecfdf5;
+  --ok-bd:   #10b981;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink); background: #fff;
+  line-height: 1.55; font-size: 11pt;
+}
+.page { max-width: 880px; margin: 0 auto; padding: 28px 38px; }
+
+/* HERO */
+.hero {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  color: #fff; padding: 36px 40px; border-radius: 14px;
+  margin-bottom: 28px; position: relative; overflow: hidden;
+}
+.hero::after {
+  content: "⚓"; position: absolute; right: 28px; top: 50%;
+  transform: translateY(-50%); font-size: 84px; opacity: 0.18;
+}
+.hero h1 { margin: 0 0 8px; font-size: 26pt; font-weight: 800; letter-spacing: -0.4px; }
+.hero .subtitle { margin: 0; font-size: 12pt; opacity: 0.95; max-width: 80%; }
+.hero .badge-line {
+  margin-top: 14px; font-size: 10pt; opacity: 0.85;
+  display: flex; gap: 18px; flex-wrap: wrap;
+}
+
+/* TOC */
+.toc {
+  background: var(--softer); border: 1px solid var(--border);
+  padding: 14px 20px; border-radius: 10px; margin-bottom: 24px;
+  font-size: 10pt;
+}
+.toc strong { color: var(--primary); display: block; margin-bottom: 6px; }
+.toc ol { margin: 4px 0; padding-left: 22px; columns: 2; column-gap: 30px; }
+.toc a { color: var(--ink); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+/* HEADINGS */
+h2 {
+  color: var(--primary); font-size: 17pt;
+  margin: 32px 0 14px; padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+}
+h3 {
+  color: var(--primary); font-size: 13pt;
+  margin: 22px 0 8px;
+}
+h4 {
+  color: var(--ink); font-size: 11pt;
+  margin: 14px 0 4px; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted);
+}
+p { margin: 6px 0; }
+ol, ul { padding-left: 22px; margin: 8px 0; }
+li { margin: 4px 0; }
+code {
+  background: #eef5f4; padding: 1px 6px;
+  border-radius: 4px; font-size: 10pt;
+  font-family: "SF Mono", Consolas, Monaco, monospace;
+  color: var(--primary);
+}
+
+/* CALLOUTS */
+.callout {
+  background: var(--info-bg); border-left: 4px solid var(--info-bd);
+  padding: 12px 16px; border-radius: 6px;
+  margin: 14px 0; font-size: 10.5pt;
+}
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-bd); }
+.callout.ok   { background: var(--ok-bg);   border-left-color: var(--ok-bd); }
+.callout strong { color: var(--ink); }
+.callout .label {
+  font-weight: 700; text-transform: uppercase;
+  font-size: 9pt; letter-spacing: 0.06em;
+  display: block; margin-bottom: 4px;
+}
+.callout.warn .label { color: #92400e; }
+.callout.ok .label   { color: #065f46; }
+.callout.info .label { color: #1e3a8a; }
+
+/* CARDS */
+.card {
+  background: #fff; border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 18px;
+  margin: 12px 0;
+}
+.card-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin: 14px 0;
+}
+.card .ttl {
+  font-weight: 700; color: var(--primary);
+  font-size: 11.5pt; margin-bottom: 4px;
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* TABLES */
+table {
+  width: 100%; border-collapse: collapse;
+  margin: 12px 0; font-size: 10pt;
+}
+th, td {
+  padding: 8px 10px; text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+th {
+  background: var(--soft); color: var(--primary);
+  font-weight: 700; font-size: 9.5pt;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+tr:last-child td { border-bottom: none; }
+
+/* TG-WORKFLOW BOX */
+.workflow {
+  background: var(--soft); border-radius: 10px;
+  padding: 16px 20px; margin: 16px 0;
+  border-left: 4px solid var(--accent);
+}
+.workflow ol { padding-left: 20px; }
+.workflow ol li { margin: 6px 0; }
+.workflow .step-title { font-weight: 700; color: var(--primary); }
+
+/* PILLS */
+.pill {
+  display: inline-block; padding: 2px 9px;
+  background: var(--accent); color: #fff;
+  border-radius: 12px; font-size: 9pt;
+  font-weight: 600; vertical-align: middle;
+}
+.pill.alt { background: #6b7280; }
+.pill.danger { background: #dc2626; }
+.pill.warn { background: #f59f00; color: #1a2b29; }
+
+/* FOOTER */
+footer {
+  margin-top: 40px; padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center; color: var(--muted);
+  font-size: 9.5pt;
+}
+
+/* PRINT */
+@media print {
+  body { font-size: 10pt; }
+  .page { padding: 0; max-width: none; }
+  .hero, .callout, .workflow, .card, table, .toc {
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    page-break-inside: avoid;
+  }
+  h2, h3 { page-break-after: avoid; }
+  @page { margin: 1.4cm; size: A4; }
+  .toc ol { columns: 2; }
+  .no-print { display: none; }
+  a { color: inherit; text-decoration: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="hero">
+  <h1>Kanuhub-App — Vorstand-Handbuch</h1>
+  <p class="subtitle">Vollständige Übersicht über alle Verwaltungsfunktionen, Mitglieder-Features und den Trainingsgruppen-Workflow mit Opt-out.</p>
+  <div class="badge-line">
+    <span>🛠 verwaltung.example.org</span>
+    <span>📅 Stand: Mai 2026</span>
+  </div>
+</div>
+
+<div class="toc">
+<strong>Inhalt</strong>
+<ol>
+  <li><a href="#login">Login &amp; Zugang</a></li>
+  <li><a href="#dashboard">Dashboard</a></li>
+  <li><a href="#nutzer">Mitglieder</a></li>
+  <li><a href="#news">News</a></li>
+  <li><a href="#termine">Termine (App)</a></li>
+  <li><a href="#redaxo">REDAXO-Termine</a></li>
+  <li><a href="#trainingsgruppen">Trainingsgruppen + Opt-out</a></li>
+  <li><a href="#brett">Schwarzes Brett</a></li>
+  <li><a href="#chat">Chat &amp; Kanäle</a></li>
+  <li><a href="#vorstand">Vorstand-Stammdaten</a></li>
+  <li><a href="#challenge">Vereins-Challenge</a></li>
+  <li><a href="#settings">App-Settings</a></li>
+  <li><a href="#audit">Audit-Log</a></li>
+  <li><a href="#fahrtenbuch">Fahrtenbuch-Tools</a></li>
+  <li><a href="#mobile">Mobile-Funktionen kennen</a></li>
+  <li><a href="#cron">Hintergrund-Jobs</a></li>
+  <li><a href="#tipps">Tipps &amp; Best Practices</a></li>
+</ol>
+</div>
+
+<!-- ==================== 1. LOGIN ==================== -->
+<h2 id="login">1. Login &amp; Zugang</h2>
+<p>Der Verwaltungsbereich hat seine eigene Subdomain: <code>https://verwaltung.example.org</code>. Sobald du sie aufrufst, landest du direkt im Login. Anmelden mit deinen <strong>Fahrtenbuch-Zugangsdaten</strong> — du musst dort als Vorstandsmitglied eingetragen sein (YCom-Gruppe „Vorstand").</p>
+<p style="font-size:.92rem;color:var(--muted)">Auf dieser Subdomain ist die Mitglieder-PWA bewusst nicht erreichbar — alle URLs werden direkt auf den Admin-Bereich umgeleitet. So gibt's keine Verwechslungsgefahr zwischen App und Verwaltung.</p>
+<div class="callout">
+  <span class="label">ℹ Wer hat Zugriff?</span>
+  Nur Mitglieder mit YCom-Gruppe „Vorstand". Wechselt die Gruppe (z.B. Vorstandsneuwahl), zieht der nächtliche Mitglieder-Sync automatisch nach — keine manuelle Pflege nötig.
+</div>
+
+<!-- ==================== 2. DASHBOARD ==================== -->
+<h2 id="dashboard">2. Dashboard</h2>
+<p>Nach dem Login siehst du das Dashboard mit:</p>
+<ul>
+  <li><strong>Aktive Mitglieder</strong> heute / diese Woche</li>
+  <li><strong>Anstehende Termine</strong> in den nächsten 7 Tagen mit Anmeldezahlen</li>
+  <li><strong>Letzte News</strong> mit Lesebestätigungs-Quote</li>
+  <li><strong>Offene Schwarz-Brett-Einträge</strong></li>
+  <li><strong>Push-Statistik</strong>: wie viele Mitglieder Push aktiviert haben</li>
+</ul>
+
+<!-- ==================== 3. NUTZER ==================== -->
+<h2 id="nutzer">3. Mitglieder verwalten</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Verwaltung → <code>Mitglieder</code></p>
+<p>Liste aller bekannten Nutzer aus dem Mitgliedersync. Pro Zeile siehst du:</p>
+<table>
+  <tr><th>Spalte</th><th>Bedeutung</th></tr>
+  <tr><td>Name + Mitgliedsnr</td><td>aus REDAXO YCom synchronisiert</td></tr>
+  <tr><td>Status</td><td>Vorstand / Aktiv / Jugend / Passiv / Ex-Mitglied</td></tr>
+  <tr><td>Letzter Login</td><td>letzte App-Nutzung</td></tr>
+  <tr><td>Sichtbar</td><td>ob das Mitglied in der App-Mitgliederliste erscheint</td></tr>
+  <tr><td>Push-Abos</td><td>wie viele Geräte Push aktiviert haben</td></tr>
+  <tr><td>Aktion</td><td>Sperren / Entsperren mit Grund</td></tr>
+</table>
+<div class="callout warn">
+  <span class="label">⚠ Sperre statt Löschung</span>
+  Mitglieder werden nie gelöscht — nur gesperrt. Eine Sperre wirkt sofort: bestehende Sessions werden bei der nächsten Aktion automatisch beendet.
+</div>
+
+<!-- ==================== 4. NEWS ==================== -->
+<h2 id="news">4. News</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Kommunikation → <code>News</code></p>
+<p>News-Inhalte kommen aus dem REDAXO-Addon <em>News</em> (Vereins-Website). Die App synchronisiert alle 5 Minuten und sendet beim ersten Online-Stellen einen Push an alle Mitglieder.</p>
+
+<h4>Was du im Admin siehst</h4>
+<ul>
+  <li>Liste aller News mit Veröffentlichungsdatum</li>
+  <li>Lesebestätigungs-Quote (z.B. <em>34 von 78 Mitgliedern haben gelesen</em>)</li>
+  <li>Detail-View: <strong>Wer hat gelesen</strong>, <strong>wer noch nicht</strong></li>
+  <li>News mit „Lesebestätigung erforderlich"-Flag → Mitglieder müssen explizit bestätigen</li>
+</ul>
+
+<div class="callout">
+  <span class="label">📝 News bearbeiten</span>
+  News selbst werden weiterhin <strong>in REDAXO</strong> verfasst — das ist die Quelle. Änderungen schlagen automatisch durch.
+</div>
+
+<!-- ==================== 5. TERMINE ==================== -->
+<h2 id="termine">5. Termine (App-Sicht)</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Aktivitäten → <code>Termine</code></p>
+<p>Übersicht aller Termine, die in der App sichtbar sind. Quellen: REDAXO-Terminkalender + automatisch erzeugte Trainingstermine über das <em>Termin-Mapping</em>.</p>
+
+<h4>Was du machen kannst</h4>
+<ul>
+  <li>Anmeldungen je Termin einsehen</li>
+  <li>Termin <strong>absagen</strong> mit Begründung → Push an alle Angemeldeten</li>
+  <li>Reminder manuell auslösen</li>
+  <li>Externe Termine sind als <span class="pill alt">EXTERN</span> markiert — Anmeldung läuft dort über die Vereins-Website oder externen Link</li>
+</ul>
+
+<!-- ==================== 6. REDAXO-TERMINE ==================== -->
+<h2 id="redaxo">6. REDAXO-Terminkalender pflegen</h2>
+<p><strong>Pfad:</strong> Sidebar → Webseite → Terminkalender → <code>REDAXO-Termine</code></p>
+<p>Du kannst REDAXO-Termine direkt aus dem Admin anlegen, bearbeiten oder löschen — ohne den Umweg über die Website-Backend-Login.</p>
+
+<h4>Felder</h4>
+<table>
+  <tr><th>Feld</th><th>Hinweis</th></tr>
+  <tr><td>Bezeichnung *</td><td>Pflicht — Titel des Termins</td></tr>
+  <tr><td>Datum &amp; Uhrzeit *</td><td>kombiniert — eine Eingabe für beides</td></tr>
+  <tr><td>Beschreibung *</td><td>Pflicht — Beschreibungstext</td></tr>
+  <tr><td>Kategorie</td><td>z.B. „Wanderfahrt", „Sitzung", „Wettkampf"</td></tr>
+  <tr><td>Anmeldung</td><td>Nein / Ja / Ja-Extern / unbekannt</td></tr>
+  <tr><td>Verantwortlich</td><td>intern: Mitglied; extern: Name + Display-Text</td></tr>
+  <tr><td>Anmeldung nötig</td><td>Checkbox</td></tr>
+  <tr><td>Plätze gesamt</td><td>Bei begrenzten Plätzen → App zeigt Fortschrittsbalken</td></tr>
+  <tr><td>Anmeldung-Status</td><td>YCom-Gruppe (Dropdown), wer sich anmelden darf</td></tr>
+</table>
+
+<div class="callout">
+  <span class="label">🌐 „Extern" = anmeldung 2</span>
+  Externe Veranstaltungen erscheinen in der App mit grauem Hintergrund. Die App zeigt einen Hinweis-Block mit optionalem Link statt eines Anmelden-Buttons. Falls Plätze gesetzt sind, wird ein Fortschrittsbalken aus den extern eingetragenen Anmeldezahlen gerendert.
+</div>
+
+<!-- ==================== 7. TRAININGSGRUPPEN ==================== -->
+<h2 id="trainingsgruppen">7. Trainingsgruppen &amp; Termin-Mapping (Opt-out)</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Aktivitäten → <code>Trainingsgruppen</code></p>
+<p>Hier definierst du, <strong>welche REDAXO-Termine automatisch welcher Trainingsgruppe zugeordnet werden</strong> — und nach welcher Anmelde-Logik (Opt-in oder Opt-out).</p>
+
+<h3>Anmelde-Modi im Vergleich</h3>
+<div class="card-row">
+  <div class="card" style="border-left:4px solid var(--accent)">
+    <div class="ttl">✅ Opt-out <span class="pill" style="background:var(--accent)">Standard für Training</span></div>
+    <p><strong>Annahme: jeder kommt.</strong> Mitglieder gelten automatisch als angemeldet, müssen sich <em>aktiv abmelden</em> wenn sie nicht können — mit <strong>Pflicht-Grund</strong> als kurzer Text.</p>
+    <p><em>Sinnvoll für regelmäßige Trainingseinheiten</em> — der Trainer sieht sofort, wer fehlt und warum.</p>
+  </div>
+  <div class="card" style="border-left:4px solid #6b7280">
+    <div class="ttl">📥 Opt-in</div>
+    <p><strong>Annahme: niemand kommt.</strong> Mitglieder müssen sich <em>aktiv anmelden</em>. Klassisches Anmeldeverfahren.</p>
+    <p><em>Sinnvoll für Sondertermine</em> — Wanderfahrten, Sitzungen, Wettkämpfe.</p>
+  </div>
+</div>
+
+<h3>Wie das Termin-Mapping funktioniert</h3>
+<div class="workflow">
+<ol>
+  <li>
+    <span class="step-title">Mapping anlegen</span><br>
+    Im Admin: <code>Name-Pattern</code> + <code>Trainingsgruppe</code> + <code>Anmeldemodus</code> festlegen.<br>
+    <em>Beispiel:</em> Pattern „<code>Training Jugend</code>" → Gruppe „Jugend" → Modus „Opt-out".
+  </li>
+  <li>
+    <span class="step-title">Automatische Zuordnung</span><br>
+    Sobald in REDAXO ein Termin angelegt wird, dessen Bezeichnung das Pattern enthält, wird er <strong>automatisch</strong> der Trainingsgruppe zugeordnet und erscheint dort.
+  </li>
+  <li>
+    <span class="step-title">App-Anzeige bei den Mitgliedern</span><br>
+    Mitglieder der Gruppe sehen den Termin in ihrer Trainingsgruppe-Page. Bei Opt-out: alle stehen automatisch auf der Teilnehmerliste.
+  </li>
+  <li>
+    <span class="step-title">Abmelden mit Grund</span><br>
+    Wer nicht kommen kann, klickt „Ich kann nicht" → Pflicht-Eingabe Grund (z.B. „krank", „beruflich"). Das ist für andere sichtbar.
+  </li>
+  <li>
+    <span class="step-title">Wieder dabei</span><br>
+    Falls sich's doch ändert: Button „Doch dabei" → Abmeldung wird zurückgenommen.
+  </li>
+  <li>
+    <span class="step-title">Trainer-Sicht</span><br>
+    In der Trainingsgruppe-Page sieht der Trainer (jedes Mitglied der Gruppe) die <strong>Liste aller Mitglieder</strong> mit Status: dabei / abgemeldet (mit Grund).
+  </li>
+</ol>
+</div>
+
+<div class="callout warn">
+  <span class="label">⚠ Anonymität in Trainingsgruppen</span>
+  In Trainingsgruppen ist die <strong>Anonymität bewusst aufgehoben</strong> — Mitglieder sehen sich gegenseitig mit Klarnamen, damit Trainer und Crew wissen, wer mittrainiert. Außerhalb der Trainingsgruppen-Sicht gilt weiterhin die normale Sichtbarkeits-Einstellung jedes Mitglieds.
+</div>
+
+<h3>Mapping-Regeln</h3>
+<ul>
+  <li>Patterns sind <strong>case-insensitive Substring-Matches</strong> auf der Termin-Bezeichnung.</li>
+  <li>Ein Termin kann mehrere Mappings matchen → er erscheint dann in mehreren Gruppen (selten, aber möglich).</li>
+  <li>Du kannst ein Mapping <strong>deaktivieren</strong> (Toggle) ohne es zu löschen — bleibt sichtbar, greift aber nicht mehr.</li>
+  <li>Mappings sind sofort wirksam — beim nächsten Termin-Sync (alle 5 Min) werden bestehende Termine zugeordnet.</li>
+</ul>
+
+<h4>Beispiele für sinnvolle Mappings</h4>
+<table>
+  <tr><th>Pattern</th><th>Gruppe</th><th>Modus</th><th>Effekt</th></tr>
+  <tr><td>Training Jugend</td><td>Jugend</td><td>Opt-out</td><td>Alle Jugendlichen sind automatisch angemeldet</td></tr>
+  <tr><td>Mittwochstraining</td><td>Aktiv</td><td>Opt-out</td><td>Wöchentliches Training mit Default-Anmeldung</td></tr>
+  <tr><td>Wettkampftraining</td><td>Wettkampf</td><td>Opt-out</td><td>Wettkampfsportler werden automatisch eingeplant</td></tr>
+  <tr><td>Vereinsausfahrt</td><td>(keine)</td><td>Opt-in</td><td>Klassische Anmeldung für offene Termine</td></tr>
+</table>
+
+<!-- ==================== 8. BRETT ==================== -->
+<h2 id="brett">8. Schwarzes Brett</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Kommunikation → <code>Schwarzes Brett</code></p>
+<p>Übersicht aller Brett-Einträge mit Kategorien (Suche, Biete, Mitfahrten, Sonstiges).</p>
+<ul>
+  <li>Beiträge moderieren — verbergen oder löschen bei Verstößen</li>
+  <li>Kategorien anlegen / umbenennen</li>
+  <li>Push-Push beim Anlegen eines neuen Eintrags wird automatisch ausgelöst</li>
+</ul>
+
+<!-- ==================== 9. CHAT ==================== -->
+<h2 id="chat">9. Chat &amp; Kanäle</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Kommunikation → <code>Chat</code></p>
+<ul>
+  <li>Liste der Vereins-Kanäle (Kanäle für alle Mitglieder, Vorstands- und Termin-Kanäle)</li>
+  <li>Pro Kanal nur Kennzahlen: Anzahl Nachrichten, schreibende Personen, letzte Aktivität</li>
+  <li>Du kannst Vereins-Kanäle anlegen, archivieren und sortieren; löschen/wiederherstellen kann der Super-Admin</li>
+</ul>
+
+<div class="callout">
+  <span class="label">🔒 Keine Chat-Inhalte in der Verwaltung</span>
+  Die Verwaltung zeigt <strong>keine Nachrichten</strong> – für niemanden, auch nicht für Super-Admins.
+  Direkt-Nachrichten und Trainingsgruppen-Kanäle tauchen dort gar nicht erst auf. Gelöschte Nachrichten
+  sind nirgends mehr abrufbar. Das ist eine bewusste Datenschutz-Entscheidung des Vorstands und soll so bleiben.
+</div>
+
+<div class="callout">
+  <span class="label">💬 Lösch-Regeln Chat</span>
+  Mitglieder dürfen <strong>eigene Nachrichten</strong> löschen. In <strong>1:1-Chats</strong> dürfen beide Seiten auch fremde Nachrichten löschen (rechtliche Vorgabe). Im Chat erscheint dann „Vom Gesprächspartner gelöscht" bzw. „Von dir gelöscht" als Hinweis.
+</div>
+
+<!-- ==================== 10. VORSTAND ==================== -->
+<h2 id="vorstand">10. Vorstand-Stammdaten</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Verwaltung → <code>Vorstand</code></p>
+<p>Stammdaten der Vorstandsmitglieder, wie sie in der App unter „Über uns" erscheinen — Funktion, Foto, Kontaktdaten. Diese Liste wird auch für die Geburtstags-Benachrichtigung und SOS-Empfänger-Logik herangezogen.</p>
+
+<!-- ==================== 11. CHALLENGE ==================== -->
+<h2 id="challenge">11. Vereins-Challenge</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Aktivitäten → <code>Challenge</code></p>
+<p>Lege gemeinsame Saisonziele an — z.B. <em>„30.000 km im Verein in der Saison 2026/27"</em>. Die App zeigt allen Mitgliedern einen Live-Fortschrittsbalken und sendet bei Meilensteinen (25 / 50 / 75 / 100 %) automatisch einen Push an alle.</p>
+
+<h4>Felder</h4>
+<table>
+  <tr><th>Feld</th><th>Hinweis</th></tr>
+  <tr><td>Titel</td><td>z.B. „Saison 2026/27 — gemeinsam 30.000 km"</td></tr>
+  <tr><td>Beschreibung</td><td>Optionaler Erklärtext</td></tr>
+  <tr><td>Metric</td><td>km / Fahrten / Teilnehmer</td></tr>
+  <tr><td>Ziel-Wert</td><td>z.B. 30000</td></tr>
+  <tr><td>Saison-Start / -Ende</td><td>Zeitfenster für Berechnung</td></tr>
+  <tr><td>Aktiv</td><td>Toggle — nur eine Challenge ist gleichzeitig aktiv</td></tr>
+  <tr><td>Icon</td><td>Emoji oder Icon-Klasse</td></tr>
+</table>
+
+<div class="callout ok">
+  <span class="label">🏆 Top-Beiträger</span>
+  Die App zeigt automatisch die Top-5-Beiträger-Liste — basierend auf km/Fahrten in der Saison. Motivation pur.
+</div>
+
+<!-- ==================== 12. SETTINGS ==================== -->
+<h2 id="settings">12. App-Settings</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Verwaltung → <code>App-Settings</code></p>
+<p>Hier konfigurierst du App-weite Module und Konfigurationswerte:</p>
+<table>
+  <tr><th>Setting</th><th>Bedeutung</th></tr>
+  <tr><td>Modul Arbeitsstunden aktiv</td><td>Wenn aus → Drawer-Menüpunkt verschwindet, API liefert 404</td></tr>
+  <tr><td>Soll-Stunden pro Jahr</td><td>Pflicht-Stunden, Default 10</td></tr>
+  <tr><td>Ausgleichs-Satz €/h</td><td>für Differenz-Berechnung am Saisonende</td></tr>
+  <tr><td>SOS-Empfänger</td><td>komma-separierte User-IDs. Leer = alle Vorstandsmitglieder mit Push</td></tr>
+</table>
+
+<div class="callout">
+  <span class="label">🔧 SOS-Empfänger gezielt steuern</span>
+  Standardmäßig bekommen <strong>alle</strong> Vorstandsmitglieder mit Push-Abo einen SOS. Falls du gezielt nur bestimmte Personen alarmieren willst (z.B. Bootswart + 1. Vorsitzender), trage hier die User-IDs ein.
+</div>
+
+<!-- ==================== 13. AUDIT ==================== -->
+<h2 id="audit">13. Audit-Log</h2>
+<p><strong>Pfad:</strong> Sidebar → App → Verwaltung → <code>Audit-Log</code></p>
+<p>Protokoll aller relevanten Aktionen — wer hat was wann gemacht. Zur Nachvollziehbarkeit und für DSGVO-Auskünfte.</p>
+<ul>
+  <li>Filter nach Aktion / Datum / User</li>
+  <li>Anonymisierung-Wechsel, Sperrungen, Termin-Absagen, SOS-Auslösungen, Mapping-Änderungen</li>
+  <li>Export als CSV</li>
+</ul>
+
+<!-- ==================== 14. FAHRTENBUCH ==================== -->
+<h2 id="fahrtenbuch">14. Fahrtenbuch-Tools</h2>
+<p><strong>Pfad:</strong> Sidebar → Fahrtenbuch → …</p>
+<p>Direkt aus dem Admin erreichbar (kein separater Login mehr ins Fahrtenbuch nötig):</p>
+<ul>
+  <li><strong>Übersicht</strong> — Dashboard mit km, aktiven Fahrten, Boot-Auslastung</li>
+  <li><strong>Mitglieder</strong> — Stammdaten der Fahrtenbuch-Mitglieder</li>
+  <li><strong>Boote</strong> — Bootsstammdaten, Schäden, Wartungs-Historie</li>
+  <li><strong>Fahrten</strong> — Alle Touren, Filter nach Boot/Mitglied/Datum</li>
+  <li><strong>Verwaltung</strong> — Generischer CRUD-Editor für FB-Tabellen (<code>manage.php?table=…</code>)</li>
+</ul>
+
+<!-- ==================== 15. MOBILE-APP ==================== -->
+<h2 id="mobile">15. Mobile-App-Funktionen, die du als Vorstand kennen solltest</h2>
+<p>Die App auf dem Handy bietet Mitgliedern viele Features. Damit du Fragen beantworten kannst, hier eine kompakte Übersicht:</p>
+
+<div class="card-row">
+  <div class="card">
+    <div class="ttl">📅 Termine</div>
+    <p>An-/Abmelden, Vormerken, externe Termine als Hinweis-Box mit Link.</p>
+  </div>
+  <div class="card">
+    <div class="ttl">🚣 Boote reservieren</div>
+    <p>Reservierung auch nachträglich stornierbar (Vorstand kann fremde Reservierungen stornieren).</p>
+  </div>
+  <div class="card">
+    <div class="ttl">📊 Statistik &amp; Badges</div>
+    <p>Persönliche Bestmarken, verdiente und „fast erreichte" Badges, Ranglisten-Position.</p>
+  </div>
+  <div class="card">
+    <div class="ttl">🏁 Solo-Fahrt beenden</div>
+    <p>Mitglied beendet Solo-Fahrt direkt vom Handy. Gruppenfahrten weiterhin am Vereinshaus-PC.</p>
+  </div>
+  <div class="card">
+    <div class="ttl">🚨 SOS-Funktion</div>
+    <p>Nur sichtbar wenn das Mitglied auf einer aktiven Fahrt oder Reservierung ist (verhindert Fehlauslösungen).</p>
+  </div>
+  <div class="card">
+    <div class="ttl">⏱ Arbeitsstunden</div>
+    <p>Eigener Stand sichtbar — wenn das Modul aktiviert ist (siehe App-Settings).</p>
+  </div>
+  <div class="card">
+    <div class="ttl">📞 Notfall-Kontakte</div>
+    <p>Mitglieder pflegen 3 Notfall-Kontakte mit Priorität in den Einstellungen — diese erscheinen im SOS-Detail.</p>
+  </div>
+  <div class="card">
+    <div class="ttl">🎂 Geburtstage</div>
+    <p>Vorstand bekommt morgens einen Push „Heute hat X Geburtstag". Der Geburtstag wird zentral in REDAXO gepflegt.</p>
+  </div>
+</div>
+
+<!-- ==================== 16. CRON ==================== -->
+<h2 id="cron">16. Hintergrund-Jobs (Crons)</h2>
+<p>Du musst sie nicht aktiv pflegen — gut zu wissen ist trotzdem, was im Hintergrund läuft:</p>
+<table>
+  <tr><th>Job</th><th>Wann</th><th>Was</th></tr>
+  <tr><td>Mitglieder-Sync</td><td>täglich 04:00</td><td>YCom-Stammdaten + Trainingsgruppen-Mitgliedschaft</td></tr>
+  <tr><td>News-Sync</td><td>alle 5 Min</td><td>News aus REDAXO ziehen + Push beim ersten Publish</td></tr>
+  <tr><td>Termin-Erinnerungen</td><td>stündlich 19–22h</td><td>Vortag-19h + 2h-vorher Reminder</td></tr>
+  <tr><td>Reservierungs-Reminder</td><td>alle 15 Min</td><td>Erinnerung an gebuchte Boote</td></tr>
+  <tr><td>Nach-Fahrt-Push</td><td>alle 15 Min</td><td>Vorjahr-Vergleich, nächstes Badge, Ranglisten-Position</td></tr>
+  <tr><td>Badge-Check</td><td>täglich früh</td><td>Neue Badges erkennen + Push</td></tr>
+  <tr><td>Challenge-Check</td><td>täglich</td><td>Saison-Meilensteine 25/50/75/100 %</td></tr>
+  <tr><td>Geburtstage</td><td>täglich früh</td><td>Push an Vorstand</td></tr>
+  <tr><td>DB-Backup</td><td>täglich 03:30</td><td>tägliche DB-Sicherung</td></tr>
+</table>
+
+<!-- ==================== 17. TIPPS ==================== -->
+<h2 id="tipps">17. Tipps &amp; Best Practices</h2>
+
+<h4>News &amp; Push</h4>
+<ul>
+  <li>News in REDAXO mit prägnantem Titel — der Titel wird als Push verschickt.</li>
+  <li>Wichtige Ankündigungen mit „Lesebestätigung erforderlich" markieren — du siehst danach exakt, wer gelesen hat.</li>
+  <li>Push-Spamming vermeiden: max. 1–2 News pro Tag, sonst muten Mitglieder die App.</li>
+</ul>
+
+<h4>Termin-Mappings</h4>
+<ul>
+  <li>Patterns möglichst spezifisch wählen, sonst matchen sie ungewollte Termine.</li>
+  <li>Bei Umbenennung der Trainingsgruppe in REDAXO: Mappings prüfen.</li>
+  <li>Vor dem Anlegen einer neuen Gruppe: schauen, ob das Pattern „greift" — du kannst's am Test-Termin verifizieren.</li>
+</ul>
+
+<h4>Trainingsgruppen-Workflow</h4>
+<ul>
+  <li>Opt-out ist die <strong>Standardempfehlung</strong> für regelmäßige Trainings — höhere Antwortquote, klare Übersicht.</li>
+  <li>Mitglieder schätzen, wenn der Grund kurz und respektvoll formuliert wird (UX nudgen via Trainerkultur).</li>
+  <li>Wer sich zurücknimmt („doch dabei") → wird automatisch wieder dabei, ohne dass der Trainer eingreifen muss.</li>
+</ul>
+
+<h4>Mitglieder-Pflege</h4>
+<ul>
+  <li>Mitglieder, die in REDAXO als „Ex-Mitglied" geflaggt werden, werden beim nächsten Sync automatisch in der App deaktiviert — keine manuelle Aktion nötig.</li>
+  <li>Sperrung nur bei tatsächlichen Verstößen — die Sperre ist im Audit-Log nachvollziehbar.</li>
+</ul>
+
+<h4>SOS &amp; Sicherheit</h4>
+<ul>
+  <li>Stelle sicher, dass alle Vorstandsmitglieder die App auf dem Handy installiert haben — sonst kommt der SOS-Push nicht an.</li>
+  <li>Übe einmal pro Saison einen SOS-Probealarm (an einem leeren Termin) — damit du die Reaktion kennst.</li>
+  <li>Bei der Mitgliederversammlung gezielt darauf hinweisen, dass Notfall-Kontakte ausgefüllt werden sollten.</li>
+</ul>
+
+<h4>Vereins-Challenge</h4>
+<ul>
+  <li>Eine sportliche, aber realistische Zielsetzung wählen — Vorjahr +10 % ist gut.</li>
+  <li>Challenge zum Saisonbeginn ankündigen (per News + Push).</li>
+  <li>Bei Erreichen 100 % → Vereinsfest oder kleine Feier ankündigen.</li>
+</ul>
+
+<footer>
+  Kanuhub Demo-Verein e.V. &nbsp;·&nbsp; Vorstand-Handbuch &nbsp;·&nbsp; App-Version 1.0 &nbsp;·&nbsp; Mai 2026<br>
+  <em>verwaltung.example.org</em>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+package: fahrtenbuch_auth
+version: '1.0.0'
+author: Kanuhub Fahrtenbuch
+supportpage: https://github.com/aquasite/kh-fahrtenbuch
+
+page:
+    title: 'Fahrtenbuch Auth API'
+    perm: fahrtenbuch_auth[]
+
+requires:
+    redaxo: ^5.12
+    php:
+        version: '>=7.4'
+

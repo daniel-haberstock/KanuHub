@@ -1,0 +1,10 @@
+{
+    "name": "kh/app-lib",
+    "description": "Composer-Abhaengigkeiten der Kanuhub Vereins-App (Web Push)",
+    "require": {
+        "minishlink/web-push": "^9.0"
+    },
+    "config": {
+        "platform-check": false
+    }
+}

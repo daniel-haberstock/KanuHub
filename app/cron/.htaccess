@@ -1,0 +1,16 @@
+Options -Indexes
+
+# Logs/READMEs/Textdateien grundsätzlich nicht web-erreichbar
+<FilesMatch "\.(log|md|txt|htpasswd)$">
+    Require all denied
+</FilesMatch>
+
+# Basic-Auth-Schutz für alle PHP-Cronjobs
+# WICHTIG: .htpasswd in diesem Verzeichnis anlegen — siehe .htpasswd.example
+# Erzeugen: htpasswd -bc .htpasswd khcron <PASSWORT>
+<FilesMatch "\.php$">
+    AuthType Basic
+    AuthName "Kanuhub Cron"
+    AuthUserFile "/path/to/htdocs/cron/.htpasswd"
+    Require valid-user
+</FilesMatch>

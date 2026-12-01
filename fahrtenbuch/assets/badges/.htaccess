@@ -1,0 +1,10 @@
+# Badge-Bilder sind öffentlich (werden auch von der Vereins-App eingebunden)
+# und vom htpasswd-Schutz des Fahrtenbuchs ausgenommen.
+<IfModule mod_authz_core.c>
+    Require all granted
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Satisfy any
+    Order allow,deny
+    Allow from all
+</IfModule>
